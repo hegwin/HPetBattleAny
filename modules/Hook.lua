@@ -1108,6 +1108,10 @@ TooltipDataProcessor.AddTooltipPreCall(
             else
                 --10.1
                 local tooltiptxt = tooltipData.lines[1].leftText
+                -- 12.1.7 tooltipData.lines[1].leftText is a secret string value
+                if canaccessvalue and not canaccessvalue(tooltiptxt) then
+                  return
+                end
                 if tooltiptxt and tooltiptxt ~= HookMiniMap.oldtext then
                     HookMiniMap.oldtext = string.gsub(tooltiptxt, "[^\n]+", HookMiniMap.changetxtfunc)
                     tooltipData.lines[1].leftText = HookMiniMap.oldtext
