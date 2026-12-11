@@ -851,8 +851,8 @@ local InitSwathButton = function()
 		return
 	end
 	local itemName = "宠物绷带"
-	local icon = GetItemIcon(86143)
-	local itemCount = GetItemCount(86143)
+	local icon = C_Item.GetItemIconByID(86143)
+	local itemCount = C_Item.GetItemCount(86143)
 	local name = "PetJournalBandageButton"
 	local button = CreateFrame("Button", "PetJournalBandageButton", nil, "SecureActionButtonTemplate")
 	button:SetParent(PetJournal)
